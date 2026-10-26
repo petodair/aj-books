@@ -86,6 +86,7 @@ function CapituloForm({
           <div>
             <strong>Pré-visualização</strong>
             <div className="editor-previa">
+              <h1>{titulo}</h1>
               <ReactMarkdown>{conteudo}</ReactMarkdown>
             </div>
           </div>

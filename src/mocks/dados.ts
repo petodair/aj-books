@@ -22,13 +22,13 @@ export const capitulos: Capitulo[] = [
     livroId: '1',
     ordem: 1,
     titulo: 'Capítulo 1',
-    conteudoMarkdown: '# Capítulo 1\n\nTexto de **exemplo** do primeiro capítulo.',
+    conteudoMarkdown: 'Texto de **exemplo** do primeiro capítulo.',
   },
   {
     id: '1-2',
     livroId: '1',
     ordem: 2,
     titulo: 'Capítulo 2',
-    conteudoMarkdown: '# Capítulo 2\n\nTexto de exemplo do segundo capítulo.',
+    conteudoMarkdown: 'Texto de exemplo do segundo capítulo.',
   },
 ];

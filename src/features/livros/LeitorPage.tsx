@@ -58,6 +58,7 @@ export default function LeitorPage() {
           className="leitor-texto"
           style={{ fontSize: `${preferencias.tamanhoFonte}px` }}
         >
+          <h1>{capitulo.data.titulo}</h1>
           <ReactMarkdown>{capitulo.data.conteudoMarkdown}</ReactMarkdown>
         </article>
       )}
