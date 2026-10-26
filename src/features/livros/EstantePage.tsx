@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useLivros } from './useLivros';
 import './EstantePage.css';
 
@@ -13,7 +14,7 @@ export default function EstantePage() {
 
       <div className="estante-grade">
         {livros?.map((livro) => (
-          <article key={livro.id} className="livro-card">
+          <Link key={livro.id} to={`/livros/${livro.id}`} className="livro-card">
             {livro.capaUrl ? (
               <img src={livro.capaUrl} alt={`Capa de ${livro.titulo}`} />
             ) : (
@@ -24,7 +25,7 @@ export default function EstantePage() {
             <span className={`livro-status ${livro.status.toLowerCase()}`}>
               {livro.status === 'PUBLICADO' ? 'Publicado' : 'Rascunho'}
             </span>
-          </article>
+          </Link>
         ))}
       </div>
     </main>
