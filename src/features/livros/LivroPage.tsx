@@ -16,34 +16,50 @@ export default function LivroPage() {
     );
   }
 
+  const { fundoUrl } = livro.data;
+
   return (
-    <main className="livro-pagina">
-      <Link to="/">← Voltar à estante</Link>
+    <div
+      className={`livro-fundo${fundoUrl ? ' com-imagem' : ''}`}
+      style={
+        fundoUrl
+          ? {
+              backgroundImage: `linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55)), url("${fundoUrl}")`,
+            }
+          : undefined
+      }
+    >
+      <main className="livro-pagina">
+        <Link to="/">← Voltar à estante</Link>
 
-      <h1>{livro.data.titulo}</h1>
-      <p className="livro-sinopse">{livro.data.sinopse}</p>
+        <h1>{livro.data.titulo}</h1>
+        <p className="livro-sinopse">{livro.data.sinopse}</p>
 
-      <div className="livro-acoes">
-        <Link to={`/livros/${id}/editar`}>Editar livro</Link>
-        <Link to={`/livros/${id}/capitulos/novo`}>+ Novo capítulo</Link>
-      </div>
+        <div className="livro-acoes">
+          <Link to={`/livros/${id}/editar`}>Editar livro</Link>
+          <Link to={`/livros/${id}/capitulos/novo`}>+ Novo capítulo</Link>
+        </div>
 
-      <h2>Capítulos</h2>
-      {capitulos.isLoading && <p>Carregando capítulos...</p>}
-      {capitulos.isError && <p>Erro ao carregar os capítulos.</p>}
-      {capitulos.data?.length === 0 && <p>Este livro ainda não tem capítulos.</p>}
+        <h2>Capítulos</h2>
+        {capitulos.isLoading && <p>Carregando capítulos...</p>}
+        {capitulos.isError && <p>Erro ao carregar os capítulos.</p>}
+        {capitulos.data?.length === 0 && (
+          <p>Este livro ainda não tem capítulos.</p>
+        )}
 
-      <ol className="capitulos-lista">
-        {capitulos.data?.map((capitulo) => (
-          <li key={capitulo.id}>
-            <Link to={`/livros/${id}/capitulos/${capitulo.id}`}>
-              {capitulo.titulo}
-            </Link>
-            {' '}
-            <Link to={`/livros/${id}/capitulos/${capitulo.id}/editar`}>(editar)</Link>
-          </li>
-        ))}
-      </ol>
-    </main>
+        <ol className="capitulos-lista">
+          {capitulos.data?.map((capitulo) => (
+            <li key={capitulo.id}>
+              <Link to={`/livros/${id}/capitulos/${capitulo.id}`}>
+                {capitulo.titulo}
+              </Link>{' '}
+              <Link to={`/livros/${id}/capitulos/${capitulo.id}/editar`}>
+                (editar)
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </main>
+    </div>
   );
 }
