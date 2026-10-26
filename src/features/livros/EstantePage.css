@@ -10,6 +10,12 @@
   padding: 2rem 1rem;
 }
 
+.estante-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .estante-msg {
   text-align: center;
   padding: 2rem;

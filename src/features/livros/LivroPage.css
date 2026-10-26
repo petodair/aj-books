@@ -4,6 +4,12 @@
   padding: 2rem 1rem;
 }
 
+.livro-acoes {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
 .livro-msg {
   text-align: center;
   padding: 2rem;

@@ -29,6 +29,7 @@ export default function LeitorPage() {
         <Link to={`/livros/${livroId}`}>← Capítulos</Link>
 
         <div className="leitor-controles">
+          <Link to={`/livros/${livroId}/capitulos/${capituloId}/editar`}>Editar</Link>
           <button onClick={diminuirFonte} aria-label="Diminuir fonte">
             A−
           </button>

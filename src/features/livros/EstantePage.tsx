@@ -10,7 +10,10 @@ export default function EstantePage() {
 
   return (
     <main className="estante">
-      <h1>A.J. Books</h1>
+      <div className="estante-topo">
+        <h1>A.J. Books</h1>
+        <Link to="/livros/novo">+ Novo livro</Link>
+      </div>
 
       <div className="estante-grade">
         {livros?.map((livro) => (

@@ -23,6 +23,11 @@ export default function LivroPage() {
       <h1>{livro.data.titulo}</h1>
       <p className="livro-sinopse">{livro.data.sinopse}</p>
 
+      <div className="livro-acoes">
+        <Link to={`/livros/${id}/editar`}>Editar livro</Link>
+        <Link to={`/livros/${id}/capitulos/novo`}>+ Novo capítulo</Link>
+      </div>
+
       <h2>Capítulos</h2>
       {capitulos.isLoading && <p>Carregando capítulos...</p>}
       {capitulos.isError && <p>Erro ao carregar os capítulos.</p>}
@@ -34,6 +39,8 @@ export default function LivroPage() {
             <Link to={`/livros/${id}/capitulos/${capitulo.id}`}>
               {capitulo.titulo}
             </Link>
+            {' '}
+            <Link to={`/livros/${id}/capitulos/${capitulo.id}/editar`}>(editar)</Link>
           </li>
         ))}
       </ol>
