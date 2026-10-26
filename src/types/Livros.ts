@@ -1,0 +1,18 @@
+export type StatusLivro = 'RASCUNHO' | 'PUBLICADO';
+
+export interface Livro {
+  id: string;
+  titulo: string;
+  sinopse: string;
+  capaUrl?: string;
+  publicadoEm?: string; // data ISO, ex: "2024-05-10"
+  status: StatusLivro;
+}
+
+export interface Capitulo {
+  id: string;
+  livroId: string;
+  ordem: number;
+  titulo: string;
+  conteudoMarkdown: string;
+}
