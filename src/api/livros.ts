@@ -21,3 +21,7 @@ export function buscarLivro(id: string): Promise<Livro> {
 export function listarCapitulos(livroId: string): Promise<Capitulo[]> {
   return buscarJson<Capitulo[]>(`/livros/${livroId}/capitulos`);
 }
+
+export function buscarCapitulo(id: string): Promise<Capitulo> {
+  return buscarJson<Capitulo>(`/capitulos/${id}`);
+}
