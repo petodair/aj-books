@@ -1,0 +1,42 @@
+import { Link, useParams } from 'react-router-dom';
+import { useCapitulos, useLivro } from './useLivro';
+import './LivroPage.css';
+
+export default function LivroPage() {
+  const { id = '' } = useParams();
+  const livro = useLivro(id);
+  const capitulos = useCapitulos(id);
+
+  if (livro.isLoading) return <p className="livro-msg">Carregando...</p>;
+  if (livro.isError || !livro.data) {
+    return (
+      <p className="livro-msg">
+        Livro não encontrado. <Link to="/">Voltar à estante</Link>
+      </p>
+    );
+  }
+
+  return (
+    <main className="livro-pagina">
+      <Link to="/">← Voltar à estante</Link>
+
+      <h1>{livro.data.titulo}</h1>
+      <p className="livro-sinopse">{livro.data.sinopse}</p>
+
+      <h2>Capítulos</h2>
+      {capitulos.isLoading && <p>Carregando capítulos...</p>}
+      {capitulos.isError && <p>Erro ao carregar os capítulos.</p>}
+      {capitulos.data?.length === 0 && <p>Este livro ainda não tem capítulos.</p>}
+
+      <ol className="capitulos-lista">
+        {capitulos.data?.map((capitulo) => (
+          <li key={capitulo.id}>
+            <Link to={`/livros/${id}/capitulos/${capitulo.id}`}>
+              {capitulo.titulo}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </main>
+  );
+}
