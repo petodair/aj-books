@@ -5,6 +5,7 @@ export const livros: Livro[] = [
     id: '1',
     titulo: 'Livro de Exemplo 1',
     sinopse: 'Uma sinopse de teste para o primeiro livro.',
+    fundoUrl: 'https://picsum.photos/id/1015/1600/900',
     publicadoEm: '2024-05-10',
     status: 'PUBLICADO',
   },

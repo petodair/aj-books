@@ -6,6 +6,7 @@ export interface Livro {
   sinopse: string;
   capaUrl?: string;
   publicadoEm?: string; // data ISO, ex: "2024-05-10"
+  fundoUrl?: string;
   status: StatusLivro;
 }
 

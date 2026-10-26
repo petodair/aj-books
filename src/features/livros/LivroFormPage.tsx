@@ -28,6 +28,7 @@ function LivroForm({ livro }: { livro?: Livro }) {
 
   const [titulo, setTitulo] = useState(livro?.titulo ?? '');
   const [sinopse, setSinopse] = useState(livro?.sinopse ?? '');
+  const [fundoUrl, setFundoUrl] = useState(livro?.fundoUrl ?? '');
   const [capaUrl, setCapaUrl] = useState(livro?.capaUrl ?? '');
   const [publicadoEm, setPublicadoEm] = useState(livro?.publicadoEm ?? '');
   const [status, setStatus] = useState<StatusLivro>(livro?.status ?? 'RASCUNHO');
@@ -39,6 +40,7 @@ function LivroForm({ livro }: { livro?: Livro }) {
         titulo: titulo.trim(),
         sinopse: sinopse.trim(),
         capaUrl: capaUrl.trim() || undefined,
+        fundoUrl: fundoUrl.trim() || undefined,
         publicadoEm: publicadoEm || undefined,
         status,
       },
@@ -78,6 +80,15 @@ function LivroForm({ livro }: { livro?: Livro }) {
             type="url"
             value={capaUrl}
             onChange={(e) => setCapaUrl(e.target.value)}
+          />
+        </label>
+
+        <label>
+          Imagem de fundo da página (opcional)
+          <input
+            value={fundoUrl}
+            onChange={(e) => setFundoUrl(e.target.value)}
+            placeholder="https://... ou /fundos/meu-livro.jpg"
           />
         </label>
 
