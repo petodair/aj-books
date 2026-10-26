@@ -1,0 +1,70 @@
+.estante {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.estante-msg {
+  text-align: center;
+  padding: 2rem;
+}
+
+.estante-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.livro-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #8884;
+  border-radius: 8px;
+}
+
+.livro-card img,
+.livro-capa-vazia {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.livro-capa-vazia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  background: #8882;
+  font-weight: 600;
+}
+
+.livro-card h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.livro-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.livro-status {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.livro-status.publicado {
+  background: #2e7d3233;
+}
+
+.livro-status.rascunho {
+  background: #f9a82533;
+}
