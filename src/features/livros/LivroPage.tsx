@@ -38,6 +38,7 @@ export default function LivroPage() {
         <div className="livro-acoes">
           <Link to={`/livros/${id}/editar`}>Editar livro</Link>
           <Link to={`/livros/${id}/capitulos/novo`}>+ Novo capítulo</Link>
+          <Link to={`/livros/${id}/importar`}>Importar de .docx</Link>
         </div>
 
         <h2>Capítulos</h2>

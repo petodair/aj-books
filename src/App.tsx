@@ -5,6 +5,7 @@ import LivroPage from './features/livros/LivroPage';
 import LeitorPage from './features/livros/LeitorPage';
 import CapituloFormPage from './features/livros/CapituloFormPage';
 import LivroFormPage from './features/livros/LivroFormPage';
+import ImportarDocxPage from './features/livros/ImportarDocxPage';
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,7 @@ function App() {
             path="/livros/:livroId/capitulos/:capituloId/editar"
             element={<CapituloFormPage />}
           />
+          <Route path="/livros/:livroId/importar" element={<ImportarDocxPage />} />
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>
