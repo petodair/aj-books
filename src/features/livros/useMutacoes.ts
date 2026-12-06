@@ -50,3 +50,19 @@ export function useExcluirCapitulo(livroId: string) {
     },
   });
 }
+
+export function useImportarCapitulos(livroId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (capitulos: CapituloInput[]) => {
+      for (const capitulo of capitulos) {
+        // Um por vez, para manter a ordem dos capítulos
+        await criarCapitulo(livroId, capitulo);
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['livros', livroId, 'capitulos'] });
+      queryClient.invalidateQueries({ queryKey: ['capitulos'] });
+    },
+  });
+}
