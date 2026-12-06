@@ -51,3 +51,26 @@ export async function docxParaCapitulos(
     conteudoMarkdown: turndown.turndown(r.partes.join('')),
   }));
 }
+
+export async function docxParaCapitulo(arquivo: File): Promise<CapituloInput> {
+  const arrayBuffer = await arquivo.arrayBuffer();
+  const { value: html } = await mammoth.convertToHtml({ arrayBuffer });
+  const documento = new DOMParser().parseFromString(html, 'text/html');
+  const blocos = Array.from(documento.body.children);
+
+  // Título padrão: nome do arquivo sem a extensão
+  let titulo = arquivo.name.replace(/\.docx$/i, '');
+
+  // Se o primeiro bloco for um título do Word, ele vira o título do capítulo
+  const primeiro = blocos[0];
+  const textoPrimeiro = primeiro?.textContent?.trim();
+  if (primeiro && /^H[1-6]$/.test(primeiro.tagName) && textoPrimeiro) {
+    titulo = textoPrimeiro;
+    blocos.shift();
+  }
+
+  return {
+    titulo,
+    conteudoMarkdown: turndown.turndown(blocos.map((b) => b.outerHTML).join('')),
+  };
+}
