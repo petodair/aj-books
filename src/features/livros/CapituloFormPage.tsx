@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { docxParaMarkdown } from './docxParaMarkdown';
 import ReactMarkdown from 'react-markdown';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { Capitulo } from '../../types/livro';
@@ -42,6 +43,8 @@ function CapituloForm({
 
   const [titulo, setTitulo] = useState(capitulo?.titulo ?? '');
   const [conteudo, setConteudo] = useState(capitulo?.conteudoMarkdown ?? '');
+  const [importando, setImportando] = useState(false);
+  const [erroImportacao, setErroImportacao] = useState('');
 
   function aoEnviar(e: FormEvent) {
     e.preventDefault();
@@ -52,6 +55,31 @@ function CapituloForm({
           navigate(`/livros/${livroId}/capitulos/${salvo.id}`),
       },
     );
+  }
+
+  async function aoEscolherArquivo(e: ChangeEvent<HTMLInputElement>) {
+    const arquivo = e.target.files?.[0];
+    e.target.value = ''; // permite escolher o mesmo arquivo de novo
+    if (!arquivo) return;
+
+    if (
+      conteudo.trim() &&
+      !window.confirm('Substituir o texto atual pelo conteúdo do arquivo?')
+    ) {
+      return;
+    }
+
+    setImportando(true);
+    setErroImportacao('');
+    try {
+      setConteudo(await docxParaMarkdown(arquivo));
+    } catch {
+      setErroImportacao(
+        'Não foi possível ler o arquivo. Confira se é um .docx válido.',
+      );
+    } finally {
+      setImportando(false);
+    }
   }
 
   function aoExcluir() {
@@ -72,6 +100,18 @@ function CapituloForm({
           Título do capítulo
           <input value={titulo} onChange={(e) => setTitulo(e.target.value)} required />
         </label>
+
+        <label>
+          Importar de um arquivo Word (.docx)
+          <input
+            type="file"
+            accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            onChange={aoEscolherArquivo}
+            disabled={importando}
+          />
+        </label>
+        {importando && <p>Convertendo arquivo...</p>}
+        {erroImportacao && <p className="form-erro">{erroImportacao}</p>}
 
         <div className="editor-grade">
           <label>
