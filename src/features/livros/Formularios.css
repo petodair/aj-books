@@ -89,6 +89,20 @@
   opacity: 0.7;
 }
 
+.import-lista input {
+  width: min(100%, 28rem);
+}
+
+.import-lista button {
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  border: 1px solid #8886;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
 @media (max-width: 720px) {
   .editor-grade {
     grid-template-columns: 1fr;

@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { CapituloInput } from '../../types/livro';
-import { docxParaCapitulos } from './docxParaMarkdown';
+import { docxParaCapitulo } from './docxParaMarkdown';
 import { useCapitulos } from './useLivro';
 import { useImportarCapitulos } from './useMutacoes';
 import './Formularios.css';
@@ -20,27 +20,43 @@ export default function ImportarDocxPage() {
   const [lendo, setLendo] = useState(false);
   const [erro, setErro] = useState('');
 
-  async function aoEscolherArquivo(e: ChangeEvent<HTMLInputElement>) {
-    const arquivo = e.target.files?.[0];
+  async function aoEscolherArquivos(e: ChangeEvent<HTMLInputElement>) {
+    // Ordem numérica natural pelo nome: "Cap 2" vem antes de "Cap 10"
+    const arquivos = Array.from(e.target.files ?? []).sort((a, b) =>
+      a.name.localeCompare(b.name, 'pt-BR', { numeric: true }),
+    );
     e.target.value = '';
-    if (!arquivo) return;
+    if (arquivos.length === 0) return;
 
     setLendo(true);
     setErro('');
     setCapitulos([]);
-    try {
-      const resultado = await docxParaCapitulos(arquivo);
-      if (resultado.length === 0) {
-        setErro(
-          'Nenhum capítulo encontrado. Os títulos dos capítulos precisam usar o estilo "Título 1" no Word.',
-        );
+
+    const lidos: CapituloInput[] = [];
+    const falhas: string[] = [];
+    for (const arquivo of arquivos) {
+      try {
+        lidos.push(await docxParaCapitulo(arquivo));
+      } catch {
+        falhas.push(arquivo.name);
       }
-      setCapitulos(resultado);
-    } catch {
-      setErro('Não foi possível ler o arquivo. Confira se é um .docx válido.');
-    } finally {
-      setLendo(false);
     }
+
+    setCapitulos(lidos);
+    if (falhas.length > 0) {
+      setErro(`Não foi possível ler: ${falhas.join(', ')}`);
+    }
+    setLendo(false);
+  }
+
+  function mudarTitulo(indice: number, titulo: string) {
+    setCapitulos((atuais) =>
+      atuais.map((c, i) => (i === indice ? { ...c, titulo } : c)),
+    );
+  }
+
+  function remover(indice: number) {
+    setCapitulos((atuais) => atuais.filter((_, i) => i !== indice));
   }
 
   function aoImportar() {
@@ -54,9 +70,10 @@ export default function ImportarDocxPage() {
   return (
     <main className="form-pagina">
       <Link to={`/livros/${livroId}`}>← Voltar ao livro</Link>
-      <h1>Importar livro de um arquivo Word</h1>
+      <h1>Importar capítulos de arquivos Word</h1>
       <p>
-        Cada parágrafo com o estilo <strong>Título 1</strong> vira um capítulo.
+        Cada arquivo <strong>.docx</strong> vira um capítulo, na ordem do nome
+        do arquivo.
       </p>
 
       {totalExistentes > 0 && (
@@ -68,26 +85,34 @@ export default function ImportarDocxPage() {
 
       <div className="form">
         <label>
-          Arquivo .docx
+          Arquivos .docx (pode selecionar vários)
           <input
             type="file"
+            multiple
             accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            onChange={aoEscolherArquivo}
+            onChange={aoEscolherArquivos}
             disabled={lendo || importar.isPending}
           />
         </label>
 
-        {lendo && <p>Lendo arquivo...</p>}
+        {lendo && <p>Lendo arquivos...</p>}
         {erro && <p className="form-erro">{erro}</p>}
 
         {capitulos.length > 0 && (
           <>
-            <h2>{capitulos.length} capítulo(s) encontrado(s)</h2>
+            <h2>{capitulos.length} capítulo(s) para importar</h2>
             <ol className="import-lista">
               {capitulos.map((c, i) => (
                 <li key={i}>
-                  {c.titulo}{' '}
-                  <small>({contarPalavras(c.conteudoMarkdown)} palavras)</small>
+                  <input
+                    value={c.titulo}
+                    onChange={(e) => mudarTitulo(i, e.target.value)}
+                    aria-label={`Título do capítulo ${i + 1}`}
+                  />{' '}
+                  <small>({contarPalavras(c.conteudoMarkdown)} palavras)</small>{' '}
+                  <button type="button" onClick={() => remover(i)}>
+                    remover
+                  </button>
                 </li>
               ))}
             </ol>
