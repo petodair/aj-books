@@ -8,7 +8,7 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>br.com.ajbook</groupId>
+	<groupId>br.com.ajbooks</groupId>
 	<artifactId>aj-book-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>

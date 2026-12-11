@@ -1,2 +1,14 @@
 services:
-  $END$
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ajbooks
+      POSTGRES_USER: ajbooks
+      POSTGRES_PASSWORD: ajbooks
+    ports:
+      - "5432:5432"
+    volumes:
+      - ajbooks-data:/var/lib/postgresql/data
+
+volumes:
+  ajbooks-data:

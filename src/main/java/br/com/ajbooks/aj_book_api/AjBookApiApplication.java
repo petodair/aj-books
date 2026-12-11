@@ -1,4 +1,4 @@
-package br.com.ajbook.aj_book_api;
+package br.com.ajbooks.aj_book_api;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

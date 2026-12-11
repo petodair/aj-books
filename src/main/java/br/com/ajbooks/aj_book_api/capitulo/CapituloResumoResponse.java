@@ -1,4 +1,6 @@
 package br.com.ajbooks.aj_book_api.capitulo;
 
-public class CapituloResumoResponse {
+import java.util.UUID;
+
+public record CapituloResumoResponse(UUID id, UUID livroId, int ordem, String titulo) {
 }
