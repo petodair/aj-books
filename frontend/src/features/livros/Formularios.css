@@ -1,0 +1,124 @@
+.form-pagina {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+  padding: 0.6rem;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #8886;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+
+.form-acoes {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.form-acoes button {
+  padding: 0.6rem 1.2rem;
+  font: inherit;
+  border: 1px solid #8886;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.form-acoes .perigo {
+  margin-left: auto;
+  color: #e57373;
+}
+
+.form-erro {
+  color: #e57373;
+}
+
+.editor-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.editor-grade textarea {
+  min-height: 60vh;
+  resize: vertical;
+  font-family: ui-monospace, Consolas, monospace;
+  line-height: 1.5;
+}
+
+.editor-previa {
+  min-height: 60vh;
+  padding: 0.6rem 1rem;
+  border: 1px dashed #8886;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.editor-previa h1 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+.import-lista li {
+  margin: 0.3rem 0;
+}
+
+.import-lista small {
+  opacity: 0.7;
+}
+
+.import-lista input {
+  width: min(100%, 28rem);
+}
+
+.import-lista button {
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  border: 1px solid #8886;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.campo-imagem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.campo-imagem-previa {
+  max-width: 240px;
+  max-height: 240px;
+  object-fit: contain;
+  border: 1px solid #8886;
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .editor-grade {
+    grid-template-columns: 1fr;
+  }
+}
