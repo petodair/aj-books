@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Link, useParams } from 'react-router-dom';
 import { useCapitulo, useCapitulos } from './useLivro';
-import { usePreferenciasLeitor, type TemaLeitor } from './UsePreferenciasLeitor';
+import { usePreferenciasLeitor, type TemaLeitor } from './usePreferenciasLeitor';
 import './LeitorPage.css';
+import { useAuth } from '../../auth/contexto';
 
 export default function LeitorPage() {
   const { livroId = '', capituloId = '' } = useParams();
@@ -11,6 +12,7 @@ export default function LeitorPage() {
   const capitulos = useCapitulos(livroId);
   const { preferencias, aumentarFonte, diminuirFonte, mudarTema } =
     usePreferenciasLeitor();
+  const { ehAutora } = useAuth();
 
   // Ao trocar de capítulo, volta ao topo da página
   useEffect(() => {
@@ -29,7 +31,9 @@ export default function LeitorPage() {
         <Link to={`/livros/${livroId}`}>← Capítulos</Link>
 
         <div className="leitor-controles">
-          <Link to={`/livros/${livroId}/capitulos/${capituloId}/editar`}>Editar</Link>
+          {ehAutora && (
+            <Link to={`/livros/${livroId}/capitulos/${capituloId}/editar`}>Editar</Link>
+          )}
           <button onClick={diminuirFonte} aria-label="Diminuir fonte">
             A−
           </button>
