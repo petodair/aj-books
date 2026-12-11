@@ -26,6 +26,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/livros/**", "/api/capitulos/**").permitAll()
                         .requestMatchers("/api/livros/**", "/api/capitulos/**").hasRole("AUTORA")
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.PUT, "/api/auth/senha").authenticated()   // <- nova
+                        .requestMatchers(HttpMethod.GET, "/api/livros/**", "/api/capitulos/**").permitAll()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth -> oauth
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(conversor)));

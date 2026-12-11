@@ -26,19 +26,24 @@ public class AutoraInicial implements ApplicationRunner {
     @Value("${app.autora.email}")
     private String email;
 
-    @Value("${app.autora.senha}")
+    @Value("${app.autora.senha:}")
     private String senha;
 
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
         Usuario autora = usuarios.findByEmailIgnoreCase(email.trim()).orElseGet(() -> {
+            if (senha.isBlank()) {
+                throw new IllegalStateException(
+                        "Defina app.autora.senha para criar a conta da autora pela primeira vez");
+            }
+
             Usuario nova = new Usuario();
             nova.setNome(nome);
             nova.setEmail(email.trim().toLowerCase());
             nova.setSenhaHash(passwordEncoder.encode(senha));
             nova.setPapel(Papel.AUTORA);
-            return usuarios.save(nova);
+            return usuarios.saveAndFlush(nova);   // <- era save(...)
         });
 
         // Livros criados antes de existir login passam a pertencer a ela

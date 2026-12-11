@@ -7,11 +7,11 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
-  app:
-    jwt:
-      segredo: ${JWT_SEGREDO}
-      expiracao-horas: 12
-    autora:
-      nome: ${AUTORA_NOME:Ana Júlia}
-      email: ${AUTORA_EMAIL}
-      senha: ${AUTORA_SENHA}
+app:
+  jwt:
+    segredo: ${JWT_SEGREDO}
+    expiracao-horas: 12
+  autora:
+    nome: ${AUTORA_NOME:Ana Júlia}
+    email: ${AUTORA_EMAIL}
+    senha: ${AUTORA_SENHA:}
