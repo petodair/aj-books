@@ -21,14 +21,13 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // sem isto, erros (400, 404...) viram 401/403 ao serem redirecionados para /error
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/livros/**", "/api/capitulos/**").permitAll()
+                        .requestMatchers(HttpMethod.PUT, "/api/auth/senha").authenticated()
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/livros/**", "/api/capitulos/**", "/api/imagens/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/imagens").hasRole("AUTORA")
                         .requestMatchers("/api/livros/**", "/api/capitulos/**").hasRole("AUTORA")
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.PUT, "/api/auth/senha").authenticated()   // <- nova
-                        .requestMatchers(HttpMethod.GET, "/api/livros/**", "/api/capitulos/**").permitAll()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth -> oauth
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(conversor)));
