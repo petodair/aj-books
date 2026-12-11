@@ -20,18 +20,20 @@ public class CapituloService {
 
     @Transactional(readOnly = true)
     public List<CapituloResumoResponse> listar(UUID livroId) {
-        livroService.buscarEntidade(livroId); // 404 se o livro não existir
+        livroService.buscarVisivel(livroId); // 404 se não existir ou for rascunho de outra pessoa
         return repository.listarResumos(livroId);
     }
 
     @Transactional(readOnly = true)
     public CapituloResponse obter(UUID id) {
-        return CapituloResponse.de(buscarEntidade(id));
+        Capitulo capitulo = buscarEntidade(id);
+        livroService.garantirVisivel(capitulo.getLivro());
+        return CapituloResponse.de(capitulo);
     }
 
     @Transactional
     public CapituloResponse criar(UUID livroId, CapituloRequest request) {
-        Livro livro = livroService.buscarEntidade(livroId);
+        Livro livro = livroService.buscarDaAutora(livroId);
 
         Capitulo capitulo = new Capitulo();
         capitulo.setLivro(livro);
@@ -44,6 +46,7 @@ public class CapituloService {
     @Transactional
     public CapituloResponse atualizar(UUID id, CapituloRequest request) {
         Capitulo capitulo = buscarEntidade(id);
+        livroService.garantirDaAutora(capitulo.getLivro());
         capitulo.setTitulo(request.titulo().trim());
         capitulo.setConteudoMarkdown(request.conteudoMarkdown());
         return CapituloResponse.de(capitulo);
@@ -51,7 +54,9 @@ public class CapituloService {
 
     @Transactional
     public void excluir(UUID id) {
-        repository.delete(buscarEntidade(id));
+        Capitulo capitulo = buscarEntidade(id);
+        livroService.garantirDaAutora(capitulo.getLivro());
+        repository.delete(capitulo);
     }
 
     private Capitulo buscarEntidade(UUID id) {
