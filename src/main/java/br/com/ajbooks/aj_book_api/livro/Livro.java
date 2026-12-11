@@ -36,4 +36,7 @@ public class Livro {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private StatusLivro status;
+
+    @Column(name = "usuario_id", nullable = false, updatable = false)
+    private UUID usuarioId;
 }
