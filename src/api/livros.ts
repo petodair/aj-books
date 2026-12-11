@@ -1,14 +1,11 @@
-import type { Capitulo, CapituloInput, CapituloResumo, Livro, LivroInput, } from '../types/livro';
-
-const BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
-
-async function buscarJson<T>(caminho: string): Promise<T> {
-  const resposta = await fetch(`${BASE_URL}${caminho}`);
-  if (!resposta.ok) {
-    throw new Error(`Erro ${resposta.status} ao acessar ${caminho}`);
-  }
-  return resposta.json();
-}
+import type {
+  Capitulo,
+  CapituloInput,
+  CapituloResumo,
+  Livro,
+  LivroInput,
+} from '../types/livro';
+import { buscarJson, enviarJson } from './http';
 
 export function listarLivros(): Promise<Livro[]> {
   return buscarJson<Livro[]>('/livros');
@@ -24,22 +21,6 @@ export function listarCapitulos(livroId: string): Promise<CapituloResumo[]> {
 
 export function buscarCapitulo(id: string): Promise<Capitulo> {
   return buscarJson<Capitulo>(`/capitulos/${id}`);
-}
-
-async function enviarJson<T>(
-  metodo: 'POST' | 'PUT' | 'DELETE',
-  caminho: string,
-  corpo?: unknown,
-): Promise<T> {
-  const resposta = await fetch(`${BASE_URL}${caminho}`, {
-    method: metodo,
-    headers: corpo !== undefined ? { 'Content-Type': 'application/json' } : undefined,
-    body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
-  });
-  if (!resposta.ok) {
-    throw new Error(`Erro ${resposta.status} ao enviar ${caminho}`);
-  }
-  return resposta.status === 204 ? (undefined as T) : resposta.json();
 }
 
 export const criarLivro = (dados: LivroInput) =>
