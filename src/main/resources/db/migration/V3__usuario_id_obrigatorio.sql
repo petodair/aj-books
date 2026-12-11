@@ -1,0 +1,1 @@
+ALTER TABLE livro ALTER COLUMN usuario_id SET NOT NULL;
