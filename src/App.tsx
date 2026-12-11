@@ -9,6 +9,7 @@ import ImportarDocxPage from './features/livros/ImportarDocxPage';
 import LeitorPage from './features/livros/LeitorPage';
 import LivroFormPage from './features/livros/LivroFormPage';
 import LivroPage from './features/livros/LivroPage';
+import TrocarSenhaPage from './auth/TrocarSenhaPage';
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ function App() {
 
             {/* Só a autora */}
             <Route element={<RotaAutora />}>
+              <Route path="/conta/senha" element={<TrocarSenhaPage />} />
               <Route path="/livros/novo" element={<LivroFormPage />} />
               <Route path="/livros/:id/editar" element={<LivroFormPage />} />
               <Route

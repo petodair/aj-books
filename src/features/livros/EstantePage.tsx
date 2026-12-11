@@ -13,21 +13,39 @@ export default function EstantePage() {
   return (
     <main className="estante">
       <div className="estante-topo">
-        <h1>A.J. Books</h1>
+  <h1>A.J. Books</h1>
 
-        <div className="estante-conta">
-          {ehAutora ? (
-            <>
-              <span>Olá, {sessao?.nome}</span>
-              <Link to="/livros/novo">+ Novo livro</Link>
-              <button type="button" onClick={sair}>
-                Sair
-              </button>
-            </>
-          ) : (
-            <Link to="/entrar">Entrar</Link>
-          )}
-        </div>
+  <div className="estante-conta">
+    {ehAutora ? (
+      <>
+        <span>Bem vindo, {sessao?.nome}!</span>
+        <Link to="/livros/novo">+ Novo livro</Link>
+        <Link to="/conta/senha">Alterar senha</Link>
+        <button type="button" onClick={sair}>
+          Sair
+        </button>
+      </>
+    ) : (
+      <Link to="/entrar">Entrar</Link>
+    )}
+  </div>
+</div>
+
+      <div className="estante-grade">
+        {livros?.map((livro) => (
+          <Link key={livro.id} to={`/livros/${livro.id}`} className="livro-card">
+            {livro.capaUrl ? (
+              <img src={livro.capaUrl} alt={`Capa de ${livro.titulo}`} />
+            ) : (
+              <div className="livro-capa-vazia">{livro.titulo}</div>
+            )}
+            <h2>{livro.titulo}</h2>
+            <p>{livro.sinopse}</p>
+            <span className={`livro-status ${livro.status.toLowerCase()}`}>
+              {livro.status === 'PUBLICADO' ? 'Publicado' : 'Rascunho'}
+            </span>
+          </Link>
+        ))}
       </div>
     </main>
   );

@@ -4,7 +4,7 @@ import './index.css';
 import App from './App.tsx';
 
 async function iniciar() {
-  if (import.meta.env.DEV && import.meta.env.VITE_USAR_MOCKS === 'true') { {
+  if (import.meta.env.DEV && import.meta.env.VITE_USAR_MOCKS === 'true') {
     const { worker } = await import('./mocks/browser');
     await worker.start({ onUnhandledRequest: 'bypass' });
   }
