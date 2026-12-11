@@ -1,0 +1,6 @@
+app:
+  jwt:
+    segredo: etd6CZMEGsu7VLmPnlaBCehiUqRRGzzkB6VSgCokX+nF5H9BH1+/l3mC/H3NMvpu
+  autora:
+    email: anajuliamf@exemplo.com
+    senha: cuidadoeletemumacolher123@
