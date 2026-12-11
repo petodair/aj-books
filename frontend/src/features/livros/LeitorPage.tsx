@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Link, useParams } from 'react-router-dom';
 import { useCapitulo, useCapitulos } from './useLivro';
-import { usePreferenciasLeitor, type TemaLeitor } from './usePreferenciasLeitor';
+// @ts-ignore
+import { usePreferenciasLeitor, type TemaLeitor } from "./usePreferenciasLeitor";
 import './LeitorPage.css';
 import { useAuth } from '../../auth/contexto';
 

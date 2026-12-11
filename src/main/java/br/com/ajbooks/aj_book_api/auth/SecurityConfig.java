@@ -28,6 +28,8 @@ public class SecurityConfig {
                                 "/api/livros/**", "/api/capitulos/**", "/api/imagens/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/imagens").hasRole("AUTORA")
                         .requestMatchers("/api/livros/**", "/api/capitulos/**").hasRole("AUTORA")
+                        .requestMatchers("/api/**").denyAll()
+                        .requestMatchers(HttpMethod.GET, "/**").permitAll()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth -> oauth
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(conversor)));
