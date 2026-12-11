@@ -3,15 +3,15 @@ import type { Capitulo, Livro } from '../types/livro';
 export const livros: Livro[] = [
   {
     id: '1',
-    titulo: 'Livro de Exemplo 1',
-    sinopse: 'Uma sinopse de teste para o primeiro livro.',
-    fundoUrl: 'https://picsum.photos/id/1015/1600/900',
+    titulo: 'Keiko Universe',
+    sinopse: 'Direto do universo dos guerreiros Z, surge Keiko, uma meio Saiyajin, meio Hakaishin e meio Kaioshin como a mais nova guerreira.',
+    fundoUrl: '/fundos/keiko.jpg',
     publicadoEm: '2024-05-10',
     status: 'PUBLICADO',
   },
   {
     id: '2',
-    titulo: 'Livro de Exemplo 2',
+    titulo: 'Geshin Impact Universe',
     sinopse: 'Uma sinopse de teste para o segundo livro.',
     status: 'RASCUNHO',
   },

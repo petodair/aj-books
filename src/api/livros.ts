@@ -1,4 +1,4 @@
-import type { Capitulo, CapituloInput, Livro, LivroInput, } from '../types/livro';
+import type { Capitulo, CapituloInput, CapituloResumo, Livro, LivroInput, } from '../types/livro';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
 
@@ -18,8 +18,8 @@ export function buscarLivro(id: string): Promise<Livro> {
   return buscarJson<Livro>(`/livros/${id}`);
 }
 
-export function listarCapitulos(livroId: string): Promise<Capitulo[]> {
-  return buscarJson<Capitulo[]>(`/livros/${livroId}/capitulos`);
+export function listarCapitulos(livroId: string): Promise<CapituloResumo[]> {
+  return buscarJson<CapituloResumo[]>(`/livros/${livroId}/capitulos`);
 }
 
 export function buscarCapitulo(id: string): Promise<Capitulo> {

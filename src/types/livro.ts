@@ -20,6 +20,8 @@ export interface Capitulo {
 
 export type LivroInput = Omit<Livro, 'id'>;
 
+export type CapituloResumo = Omit<Capitulo, 'conteudoMarkdown'>;
+
 export interface CapituloInput {
   titulo: string;
   conteudoMarkdown: string;
