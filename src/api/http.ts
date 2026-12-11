@@ -18,7 +18,12 @@ async function requisicao<T>(
   corpo?: unknown,
 ): Promise<T> {
   const cabecalhos: Record<string, string> = {};
-  if (corpo !== undefined) cabecalhos['Content-Type'] = 'application/json';
+  const ehFormulario = corpo instanceof FormData;
+
+  // Em FormData o navegador define o Content-Type sozinho (com o "boundary")
+  if (corpo !== undefined && !ehFormulario) {
+    cabecalhos['Content-Type'] = 'application/json';
+  }
 
   const sessao = carregarSessao();
   if (sessao) cabecalhos['Authorization'] = `Bearer ${sessao.token}`;
@@ -26,10 +31,14 @@ async function requisicao<T>(
   const resposta = await fetch(`${BASE_URL}${caminho}`, {
     method: metodo,
     headers: cabecalhos,
-    body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
+    body:
+      corpo === undefined
+        ? undefined
+        : ehFormulario
+          ? corpo
+          : JSON.stringify(corpo),
   });
 
-  // Tinha sessão e o servidor recusou o token: ele venceu ou é inválido
   if (resposta.status === 401 && sessao) {
     window.dispatchEvent(new Event(EVENTO_SESSAO_EXPIRADA));
   }
@@ -37,6 +46,10 @@ async function requisicao<T>(
     throw new ErroHttp(resposta.status, `Erro ${resposta.status} ao acessar ${caminho}`);
   }
   return resposta.status === 204 ? (undefined as T) : resposta.json();
+}
+
+export function enviarFormulario<T>(caminho: string, formulario: FormData): Promise<T> {
+  return requisicao<T>('POST', caminho, formulario);
 }
 
 export function buscarJson<T>(caminho: string): Promise<T> {

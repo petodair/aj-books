@@ -4,6 +4,7 @@ import type { Livro, StatusLivro } from '../../types/livro';
 import { useExcluirLivro, useSalvarLivro } from './useMutacoes';
 import { useLivro } from './useLivro';
 import './Formularios.css';
+import CampoImagem from './CampoImagem';
 
 export default function LivroFormPage() {
   const { id } = useParams();
@@ -74,23 +75,19 @@ function LivroForm({ livro }: { livro?: Livro }) {
           />
         </label>
 
-        <label>
-          URL da capa (opcional)
-          <input
-            type="url"
-            value={capaUrl}
-            onChange={(e) => setCapaUrl(e.target.value)}
-          />
-        </label>
+        <CampoImagem
+          rotulo="Capa do livro"
+          valor={capaUrl}
+          onChange={setCapaUrl}
+          ladoMaximo={1200}
+        />
 
-        <label>
-          Imagem de fundo da página (opcional)
-          <input
-            value={fundoUrl}
-            onChange={(e) => setFundoUrl(e.target.value)}
-            placeholder="https://... ou /fundos/meu-livro.jpg"
-          />
-        </label>
+        <CampoImagem
+          rotulo="Imagem de fundo da página"
+          valor={fundoUrl}
+          onChange={setFundoUrl}
+          ladoMaximo={2000}
+        />
 
         <label>
           Data de publicação (opcional)
