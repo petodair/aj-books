@@ -1,13 +1,6 @@
 body{
     background: #121212;
-    color: #e0e0e0;
-}
-
-/* Links no meio de parágrafos */
-a {
-    color: #7DD3FC;
-    text-decoration: underline;
-    text-underline-offset: 3px; /* Afasta o sublinhado das letras para ficar mais limpo */
+    color: white;
 }
 
 /* Aplica a cor de link apenas onde NÃO for um card de livro */
@@ -23,10 +16,10 @@ a:not(.livro-card):visited {
 
 /* Estilo próprio para o card */
 .livro-card {
-    color: #e0e0e0;
+    color: white;
     text-decoration: none;
 }
 
 .livro-card:visited {
-    color: #e0e0e0;
+    color: white;
 }
