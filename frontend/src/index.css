@@ -2,3 +2,18 @@ body{
     background: #2B2A33;
     color: white;
 }
+
+/* Links no meio de parágrafos */
+a {
+    color: #7DD3FC;
+    text-decoration: underline;
+    text-underline-offset: 3px; /* Afasta o sublinhado das letras para ficar mais limpo */
+}
+
+a:hover {
+    color: #BAE6FD; /* Fica ainda mais claro ao passar o mouse */
+}
+
+a:visited {
+    color: #C4B5FD; /* Lilás pastel suave para links já visitados */
+}
